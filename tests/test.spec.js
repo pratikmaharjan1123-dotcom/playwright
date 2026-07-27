@@ -19,8 +19,11 @@ test ('fill student registration form' , async ({page})  =>{
     //Mobile Number
     await page.locator('#userNumber').fill('9875645645');
 
-    // Subjects
-  await page.getByPlaceholder('Type to search subjects...').fill('Math');
+  // Subjects
+  await page.getByPlaceholder('Type to search subjects...').fill('Maths');
+  await page.keyboard.press('Enter');
+
+  await page.getByPlaceholder('Type to search subjects...').fill('English');
   await page.keyboard.press('Enter');
 
   // Hobbies
@@ -40,7 +43,9 @@ test ('fill student registration form' , async ({page})  =>{
   await page.locator('.custom-dropdown-option',{ hasText: 'Delhi'}).click();
 
   // Submit
-  await page.locator('#submit').click();
+  //await page.locator('#submit').click();
+    // Submit
+  await page.getByRole('button', { name: 'Submit' }).click();
 
   // Verify success 
   await expect(page.getByText('Thanks for submitting the form')).toBeVisible();
